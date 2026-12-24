@@ -2,16 +2,15 @@ local config = require 'config.client'
 local isLoggedIn = LocalPlayer.state.isLoggedIn
 local dynamicMenuItems = {}
 
--- Always read groups from core instead of caching them on start. On join this script starts before
--- core has received the server's groups, so a cached copy holds the default shared/jobs.lua data
+-- Not cached: during a join, core still holds the default shared groups when this script starts
 ---@param groupName string
 ---@param groupType GroupType
 ---@return Job|Gang?
 local function getGroup(groupName, groupType)
     if groupType == 'gang' then
-        return exports.qbx_core:GetGangs()[groupName]
+        return exports.qbx_core:GetGang(groupName)
     end
-    return exports.qbx_core:GetJobs()[groupName]
+    return exports.qbx_core:GetJob(groupName)
 end
 
 -- Adds item to the boss/gang menu.
@@ -129,7 +128,6 @@ local function employeeList(groupType)
         local gradeData = grades[employee.grade]
         local employeesData = {
             title = employee.name,
-            -- Fall back to the grade number so one employee with a removed grade doesn't break the whole list
             description = gradeData and gradeData.name or locale('menu.grade')..employee.grade,
             onSelect = function()
                 manageEmployee(employee, groupName, groupType)
@@ -272,8 +270,7 @@ exports('OpenBossMenu', OpenBossMenu)
 local zones = {}
 local zoneGeneration = 0
 
--- Player data is empty until a character is loaded, so every lookup here must be nil safe
----@param zoneInfo table
+---@param zoneInfo MenuInfo
 ---@return boolean
 local function canOpenMenu(zoneInfo)
     local group = QBX.PlayerData[zoneInfo.type]
@@ -312,8 +309,6 @@ local function createZone(zoneInfo)
                 self.textShown = false
                 lib.hideTextUI()
             end,
-            -- Checked every frame instead of only on enter, so the prompt still appears if player data
-            -- arrives or the job changes while standing in the zone
             inside = function(self)
                 if not canOpenMenu(zoneInfo) then
                     if self.textShown then
@@ -354,7 +349,6 @@ local function initZones()
     removeZones()
 
     local menus = lib.callback.await('qbx_management:server:getBossMenus', false)
-    -- Drop the result if the player logged out or zones were re-initialized while waiting on the server
     if generation ~= zoneGeneration or not isLoggedIn or not menus then return end
 
     for _, menuInfo in pairs(menus) do
@@ -363,7 +357,6 @@ local function initZones()
 end
 
 RegisterNetEvent('qbx_management:client:bossMenuRegistered', function(menuInfo)
-    -- Zones are built from the full menu list once the player loads in
     if not isLoggedIn then return end
     createZone(menuInfo)
 end)
@@ -388,7 +381,6 @@ RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     lib.hideTextUI()
 end)
 
--- Covers a resource restart while already logged in; a fresh join is handled by OnPlayerLoaded
 CreateThread(function()
     if not isLoggedIn then return end
     initZones()
