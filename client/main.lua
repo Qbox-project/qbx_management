@@ -45,27 +45,36 @@ local function findPlayers()
     return lib.callback.await('qbx_management:server:getPlayers', false, closePlayers)
 end
 
+---@param grades table<integer, JobGradeData|GangGradeData>
+---@return integer[]
+local function getSortedLevels(grades)
+    local levels = {}
+    for level in pairs(grades) do
+        levels[#levels + 1] = level
+    end
+    table.sort(levels)
+    return levels
+end
+
 -- Presents a menu to manage a specific employee including changing grade or firing them
 ---@param player table Player data for managing a specific employee
 ---@param groupName string Name of job/gang of employee being managed
 ---@param groupType GroupType
 local function manageEmployee(player, groupName, groupType)
     local employeeMenu = {}
-    local employeeLoop = getGroup(groupName, groupType).grades
-    for groupGrade, gradeTitle in pairs(employeeLoop) do
+    local grades = getGroup(groupName, groupType).grades
+    local levels = getSortedLevels(grades)
+    for i = 1, #levels do
+        local level = levels[i]
         employeeMenu[#employeeMenu + 1] = {
-            title = gradeTitle.name,
-            description = locale('menu.grade')..groupGrade,
+            title = grades[level].name,
+            description = locale('menu.grade')..level,
             onSelect = function()
-                lib.callback.await('qbx_management:server:updateGrade', false, player.cid, player.grade, tonumber(groupGrade), groupType)
+                lib.callback.await('qbx_management:server:updateGrade', false, player.cid, player.grade, level, groupType)
                 OpenBossMenu(groupType)
             end,
         }
     end
-
-    table.sort(employeeMenu, function(a, b)
-        return a.description < b.description
-    end)
 
     employeeMenu[#employeeMenu + 1] = {
         title = groupType == 'gang' and locale('menu.expel_gang') or locale('menu.fire_employee'),
@@ -190,15 +199,16 @@ local function showGradeMenu(groupType)
     local groupName = QBX.PlayerData[groupType].name
     local groupData = getGroup(groupName, groupType)
 
-    for i = 0, #groupData.grades do
-        local grade = groupData.grades[i]
+    local levels = getSortedLevels(groupData.grades)
+    for i = 1, #levels do
+        local level = levels[i]
         gradeOpts[#gradeOpts+1] = {
-            title = grade.name,
+            title = groupData.grades[level].name,
             description = locale(("menu.manage_%s_grade"):format(groupType)),
             icon = 'pen-to-square',
-            disabled = QBX.PlayerData[groupType].grade.level < i,
+            disabled = QBX.PlayerData[groupType].grade.level < level,
             onSelect = function()
-                editGrade(groupType, groupData, i)
+                editGrade(groupType, groupData, level)
             end,
         }
     end
