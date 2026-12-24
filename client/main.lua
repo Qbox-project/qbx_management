@@ -277,6 +277,15 @@ local function canOpenMenu(zoneInfo)
     return group and group.name == zoneInfo.groupName and group.isboss or false
 end
 
+---@param zone CZone
+local function hidePrompt(zone)
+    if not zone.textShown then return end
+    zone.textShown = false
+
+    local _, text = lib.isTextUIOpen()
+    if text == zone.prompt then lib.hideTextUI() end
+end
+
 local function createZone(zoneInfo)
     if config.useTarget then
         zones[#zones + 1] = exports.ox_target:addBoxZone({
@@ -304,28 +313,20 @@ local function createZone(zoneInfo)
             size = zoneInfo.size or vec3(1.5, 1.5, 1.5),
             rotation = zoneInfo.rotation or 0.0,
             debug = config.debugPoly,
-            onExit = function(self)
-                if not self.textShown then return end
-                self.textShown = false
-                lib.hideTextUI()
-            end,
+            prompt = zoneInfo.type == 'gang' and locale('menu.gang_management') or locale('menu.boss_management'),
+            onExit = hidePrompt,
             inside = function(self)
-                if not canOpenMenu(zoneInfo) then
-                    if self.textShown then
-                        self.textShown = false
-                        lib.hideTextUI()
-                    end
-                    return
-                end
+                if not canOpenMenu(zoneInfo) then return hidePrompt(self) end
 
                 if not self.textShown then
                     self.textShown = true
-                    lib.showTextUI(zoneInfo.type == 'gang' and locale('menu.gang_management') or locale('menu.boss_management'))
+                    lib.showTextUI(self.prompt)
                 end
 
                 if IsControlJustPressed(0, 51) then -- E
                     OpenBossMenu(zoneInfo.type)
-                    lib.hideTextUI()
+                    hidePrompt(self)
+                    self.textShown = true -- Keeps the prompt hidden until the menu closes
                 end
             end
         })
@@ -337,6 +338,7 @@ local function removeZones()
         if config.useTarget then
             exports.ox_target:removeZone(zones[i])
         else
+            hidePrompt(zones[i])
             zones[i]:remove()
         end
     end
@@ -378,7 +380,6 @@ end)
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     isLoggedIn = false
     removeZones()
-    lib.hideTextUI()
 end)
 
 CreateThread(function()
