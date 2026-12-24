@@ -271,6 +271,7 @@ end
 exports('OpenBossMenu', OpenBossMenu)
 
 local zoneGeneration = 0
+local isLoadingZones = false
 
 ---@param zoneInfo MenuInfo
 ---@return boolean
@@ -350,11 +351,13 @@ end
 local function initZones()
     zoneGeneration = zoneGeneration + 1
     local generation = zoneGeneration
+    isLoadingZones = true
     removeZones()
 
     local menus = lib.callback.await('qbx_management:server:getBossMenus', false)
     if generation ~= zoneGeneration or not isLoggedIn or not menus then return end
 
+    isLoadingZones = false
     for _, menuInfo in pairs(menus) do
         createZone(menuInfo)
     end
@@ -362,6 +365,8 @@ end
 
 RegisterNetEvent('qbx_management:client:bossMenuRegistered', function(menuInfo)
     if not isLoggedIn then return end
+    -- The pending reply may already contain this menu, creating it here could duplicate the zone
+    if isLoadingZones then return initZones() end
     createZone(menuInfo)
 end)
 
