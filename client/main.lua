@@ -1,6 +1,7 @@
 local config = require 'config.client'
 local isLoggedIn = LocalPlayer.state.isLoggedIn
 local dynamicMenuItems = {}
+local zones = {}
 
 -- Not cached: during a join, core still holds the default shared groups when this script starts
 ---@param groupName string
@@ -258,7 +259,9 @@ function OpenBossMenu(groupType)
         title = groupType == 'gang' and string.upper(QBX.PlayerData.gang.label) or string.upper(QBX.PlayerData.job.label),
         options = bossMenu,
         onExit = not config.useTarget and function()
-            lib.showTextUI(groupType == 'gang' and locale('menu.gang_management') or locale('menu.boss_management'))
+            for i = 1, #zones do
+                zones[i].textShown = false
+            end
         end or nil,
     })
 
@@ -267,7 +270,6 @@ end
 
 exports('OpenBossMenu', OpenBossMenu)
 
-local zones = {}
 local zoneGeneration = 0
 
 ---@param zoneInfo MenuInfo
