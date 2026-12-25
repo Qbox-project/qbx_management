@@ -245,18 +245,27 @@ lib.callback.register('qbx_management:server:hireEmployee', function(source, emp
     local currentGroup = getPlayerGroup(player, groupType)
     if not currentGroup or not currentGroup.isboss or currentGroup.name ~= groupName or not target
         or GetPlayerRoutingBucket(source) ~= GetPlayerRoutingBucket(employee)
-        or #(GetEntityCoords(GetPlayerPed(source)) - GetEntityCoords(GetPlayerPed(employee))) > 10.0 then return end
+        or #(GetEntityCoords(GetPlayerPed(source)) - GetEntityCoords(GetPlayerPed(employee))) > 10.0 then
+        exports.qbx_core:Notify(source, locale('error.couldnt_hire'), 'error')
+        return
+    end
 
+    local success, errorResult
     if groupType == 'job' then
-        local success, errorResult = exports.qbx_core:AddPlayerToJob(target.PlayerData.citizenid, groupName, 0)
-        assert(success, errorResult?.message)
-        success, errorResult = exports.qbx_core:SetPlayerPrimaryJob(target.PlayerData.citizenid, groupName)
-        assert(success, errorResult?.message)
+        success, errorResult = exports.qbx_core:AddPlayerToJob(target.PlayerData.citizenid, groupName, 0)
+        if success then
+            success, errorResult = exports.qbx_core:SetPlayerPrimaryJob(target.PlayerData.citizenid, groupName)
+        end
     else
-        local success, errorResult = exports.qbx_core:AddPlayerToGang(target.PlayerData.citizenid, groupName, 0)
-        assert(success, errorResult?.message)
-        success, errorResult = exports.qbx_core:SetPlayerPrimaryGang(target.PlayerData.citizenid, groupName)
-        assert(success, errorResult?.message)
+        success, errorResult = exports.qbx_core:AddPlayerToGang(target.PlayerData.citizenid, groupName, 0)
+        if success then
+            success, errorResult = exports.qbx_core:SetPlayerPrimaryGang(target.PlayerData.citizenid, groupName)
+        end
+    end
+
+    if not success then
+        exports.qbx_core:Notify(source, locale('error.couldnt_hire'), 'error')
+        return lib.print.error(errorResult?.message)
     end
 
     exports.qbx_core:Notify(source, locale('success.hired_into', targetFullName, organizationLabel), 'success')
