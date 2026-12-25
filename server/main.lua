@@ -321,11 +321,6 @@ local function fireEmployee(employeeCitizenId, boss, groupName, groupType)
         return false
     end
 
-    if not employee then
-        exports.qbx_core:Notify(boss.PlayerData.source, locale('error.person_doesnt_exist'), 'error')
-        return false
-    end
-
     local employeeGrade, isGradeRemoved = getEmployeeGrade(employee, groupName, groupType)
     local bossGrade = groupType == 'job' and boss.PlayerData.jobs?[groupName] or boss.PlayerData.gangs?[groupName]
 
@@ -373,7 +368,7 @@ lib.callback.register('qbx_management:server:fireEmployee', function(source, emp
     local playerFullName = player.PlayerData.charinfo.firstname..' '..player.PlayerData.charinfo.lastname
     local organizationLabel = group.label
 
-    if not firedEmployee then lib.print.error("not able to find player with citizenid", employee) return end
+    if not firedEmployee then exports.qbx_core:Notify(source, locale('error.person_doesnt_exist'), 'error') return end
 
     local success = fireEmployee(employee, player, group.name, groupType)
     local employeeFullName = firedEmployee.PlayerData.charinfo.firstname..' '..firedEmployee.PlayerData.charinfo.lastname
