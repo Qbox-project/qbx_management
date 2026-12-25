@@ -37,7 +37,8 @@
     "unable_fire": "Bu kişiyi işten çıkaramıyorsun...",
     "person_doesnt_exist": "Bu kişi mevcut gibi görünmüyor...",
     "gang_fired": "Çete üyesi kovuldu!",
-    "job_fired": "Çalışan işten çıkarıldı!"
+    "job_fired": "Çalışan işten çıkarıldı!",
+    "no_permission": "Bunu yapmak için yetkin yok..."
   },
   "success": {
     "promoted": "Başarıyla terfi ettirildin!",

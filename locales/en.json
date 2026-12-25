@@ -54,7 +54,8 @@
         "gang_fired": "Gang member expelled!",
         "job_fired": "Employee fired!",
         "too_far": "This person is too far away...",
-        "hire_declined": "The person declined your offer."
+        "hire_declined": "The person declined your offer.",
+        "no_permission": "You don't have permission to do this..."
     },
     "success": {
         "promoted": "Successfully promoted!",

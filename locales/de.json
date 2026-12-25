@@ -37,7 +37,8 @@
         "unable_fire": "Du kannst diese Person nicht entlassen...",
         "person_doesnt_exist": "Diese Person scheint nicht zu existieren...",
         "gang_fired": "Gangmitglied ausgeschlossen!",
-        "job_fired": "Mitarbeiter entlassen!"
+        "job_fired": "Mitarbeiter entlassen!",
+        "no_permission": "Du hast keine Berechtigung dafür..."
     },
     "success": {
         "promoted": "Erfolgreich befördert!",

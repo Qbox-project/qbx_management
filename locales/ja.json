@@ -37,7 +37,8 @@
         "unable_fire": "この人物を解雇することができません...",
         "person_doesnt_exist": "この人物は存在しないようです...",
         "gang_fired": "ギャングメンバーを追放しました！",
-        "job_fired": "従業員を解雇しました！"
+        "job_fired": "従業員を解雇しました！",
+        "no_permission": "この操作を行う権限がありません..."
     },
     "success": {
         "promoted": "昇格に成功しました！",

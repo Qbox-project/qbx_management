@@ -37,7 +37,8 @@
         "unable_fire": "Du kan ikke fyre denne person...",
         "person_doesnt_exist": "Denne person ser ikke ud til at eksistere...",
         "gang_fired": "Bandemedlem udvist!",
-        "job_fired": "Ansat fyret!"
+        "job_fired": "Ansat fyret!",
+        "no_permission": "Du har ikke tilladelse til at gøre dette..."
     },
     "success": {
         "promoted": "Fremmet med succes!",
