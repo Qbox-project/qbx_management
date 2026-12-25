@@ -10,6 +10,8 @@ local JOBS = exports.qbx_core:GetJobs()
 local GANGS = exports.qbx_core:GetGangs()
 local playersClockedIn = {}
 local menus = {}
+local menuOwners = {}
+local lastMenuId = 0
 local ready = false
 local validGroupTypes = { job = true, gang = true }
 
@@ -392,9 +394,13 @@ lib.callback.register('qbx_management:server:modifyGrade', function(source, grou
     exports.qbx_core:Notify(source, locale('grade.success'), 'success')
 end)
 
----Creates a boss zone for the specified group
+---Creates a boss zone for the specified group until the calling resource stops
 ---@param menuInfo MenuInfo
+---@return integer menuId Pass this to RemoveBossMenu
 local function registerBossMenu(menuInfo)
+    lastMenuId += 1
+    menuInfo.id = lastMenuId
+    menuOwners[lastMenuId] = GetInvokingResource()
     menus[#menus + 1] = menuInfo
     TriggerClientEvent('qbx_management:client:bossMenuRegistered', -1, menuInfo)
     logger.log({
@@ -403,9 +409,47 @@ local function registerBossMenu(menuInfo)
         message = locale('logs.registered_boss_menu', menuInfo.groupName),
         webhook = config.discordWebhook
     })
+    return menuInfo.id
 end
 
 exports('RegisterBossMenu', registerBossMenu)
+
+---@param menuIds integer[]
+local function removeBossMenus(menuIds)
+    for i = #menus, 1, -1 do
+        if lib.table.contains(menuIds, menus[i].id) then
+            table.remove(menus, i)
+        end
+    end
+    for i = 1, #menuIds do
+        menuOwners[menuIds[i]] = nil
+    end
+    TriggerClientEvent('qbx_management:client:bossMenusRemoved', -1, menuIds)
+end
+
+---Removes a boss zone created by the calling resource
+---@param menuId integer The id returned by RegisterBossMenu
+---@return boolean success false if the calling resource has no menu with this id
+local function removeBossMenu(menuId)
+    local owner = menuOwners[menuId]
+    if not owner or owner ~= GetInvokingResource() then return false end
+
+    removeBossMenus({ menuId })
+    return true
+end
+
+exports('RemoveBossMenu', removeBossMenu)
+
+AddEventHandler('onResourceStop', function(resource)
+    local menuIds = {}
+    for menuId, owner in pairs(menuOwners) do
+        if owner == resource then
+            menuIds[#menuIds + 1] = menuId
+        end
+    end
+
+    if #menuIds > 0 then removeBossMenus(menuIds) end
+end)
 
 ---@param source number
 ---@param citizenid string
