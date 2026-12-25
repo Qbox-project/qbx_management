@@ -500,21 +500,47 @@ AddEventHandler('QBCore:Server:OnJobUpdate', function(source, job)
     end
 end)
 
+local removalDelayMs = 5000
+local lastResourceChange = -math.huge
+
+local function onResourceChange()
+    lastResourceChange = GetGameTimer()
+end
+
+AddEventHandler('onResourceStart', onResourceChange)
+AddEventHandler('onResourceStop', onResourceChange)
+
+---Deletes the stored data of a removed group
+---@param name string
+---@param groupType GroupType
+local function deleteRemovedGroup(name, groupType)
+    local removedAt = GetGameTimer()
+    Wait(removalDelayMs)
+
+    -- A resource that removes its groups while it stops adds them again at its next start
+    if lastResourceChange >= removedAt - removalDelayMs then return end
+    if groupType == 'job' and JOBS[name] or groupType == 'gang' and GANGS[name] then return end
+
+    storage.deleteGroup(name, groupType)
+end
+
 ---Receive job updates from core
 ---@param jobName string
----@param job Job
+---@param job? Job nil if the job was removed
 AddEventHandler('qbx_core:server:onJobUpdate', function(jobName, job)
     JOBS[jobName] = job
     if not (managementEnabled and ready) then return end
+    if not job then return deleteRemovedGroup(jobName, 'job') end
     storage.updateGroup(jobName, 'job', job)
 end)
 
 ---Receive gang updates from core
 ---@param gangName string
----@param gang Gang
+---@param gang? Gang nil if the gang was removed
 AddEventHandler('qbx_core:server:onGangUpdate', function(gangName, gang)
     GANGS[gangName] = gang
     if not (managementEnabled and ready) then return end
+    if not gang then return deleteRemovedGroup(gangName, 'gang') end
     storage.updateGroup(gangName, 'gang', gang)
 end)
 
