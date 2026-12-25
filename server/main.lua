@@ -123,6 +123,7 @@ lib.callback.register('qbx_management:server:updateGrade', function(source, citi
     local employee = exports.qbx_core:GetPlayerByCitizenId(citizenId)
     local employeeData = employee or exports.qbx_core:GetOfflinePlayer(citizenId)
     if not employeeData then return end
+    citizenId = employeeData.PlayerData.citizenid
 
     local groupName = group.name
     local gradeLevel = group.grade.level
