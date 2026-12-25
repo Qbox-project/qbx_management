@@ -415,11 +415,14 @@ lib.callback.register('qbx_management:server:modifyGrade', function(source, grou
     local group = groupType == 'job' and JOBS[groupName] or GANGS[groupName]
     if not (group and group.grades[grade]) then return end
 
-    if type(gradeData.name) ~= 'string' or #gradeData.name < 1 or #gradeData.name > 50 then return end
-    local sanitizedGrade = lib.table.deepclone(group.grades[grade])
+    local currentGrade = group.grades[grade]
+    local nameLength = type(gradeData.name) == 'string' and utf8.len(gradeData.name) or 0
+    if gradeData.name ~= currentGrade.name and (nameLength < 1 or nameLength > 50) then return end
+    local sanitizedGrade = lib.table.deepclone(currentGrade)
     sanitizedGrade.name = gradeData.name
     if groupType == 'job' then
-        if type(gradeData.payment) ~= 'number' or gradeData.payment ~= gradeData.payment or gradeData.payment < 0 or gradeData.payment > 100000 then return end
+        local maxPayment = math.max(100000, currentGrade.payment or 0)
+        if type(gradeData.payment) ~= 'number' or gradeData.payment ~= gradeData.payment or gradeData.payment < 0 or gradeData.payment > maxPayment then return end
         sanitizedGrade.payment = math.floor(gradeData.payment)
         sanitizedGrade.isboss = gradeData.isboss == true
         sanitizedGrade.bankAuth = gradeData.bankAuth == true
