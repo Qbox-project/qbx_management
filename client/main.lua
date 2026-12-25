@@ -2,6 +2,26 @@ local config = require 'config.client'
 local isLoggedIn = LocalPlayer.state.isLoggedIn
 local dynamicMenuItems = {}
 local zones = {}
+local lastMenuTime = -math.huge
+local isEditingGrade = false
+local bossMenus = {
+    openBossMenu = true,
+    memberListMenu = true,
+    memberMenu = true,
+    hireMenu = true,
+    gradeMenu = true,
+}
+
+---Submenus load from the server while no menu is open, so a short gap does not count as closed
+---@return boolean
+local function isMenuOpen()
+    if isEditingGrade or lib.getOpenContextMenu() then lastMenuTime = GetGameTimer() end
+    return GetGameTimer() - lastMenuTime < 2000
+end
+
+local function onMenuExit()
+    lastMenuTime = -math.huge
+end
 
 -- Not cached: during a join, core still holds the default shared groups when this script starts
 ---@param groupName string
@@ -89,6 +109,7 @@ local function manageEmployee(player, groupName, groupType)
         id = 'memberMenu',
         title = player.name,
         menu = 'memberListMenu',
+        onExit = onMenuExit,
         options = employeeMenu,
     })
 
@@ -109,7 +130,9 @@ local function editGrade(groupType, groupData, grade)
         rows[#rows+1] = { type = 'checkbox', label = locale('grade.boss'), checked = gradeData.isboss }
         rows[#rows+1] = { type = 'checkbox', label = locale('grade.bank'), checked = gradeData.bankAuth }
     end
+    isEditingGrade = true
     local data = lib.inputDialog(("%s: %s"):format(groupData.label, gradeData.name), rows)
+    isEditingGrade = false
 
     if data then
         gradeData.name = data[1]
@@ -157,6 +180,7 @@ local function employeeList(groupType)
         id = 'memberListMenu',
         title = groupType == 'gang' and locale('menu.manage_gang') or locale('menu.manage_employees'),
         menu = 'openBossMenu',
+        onExit = onMenuExit,
         options = employeesMenu,
     })
 
@@ -186,6 +210,7 @@ local function showHireMenu(groupType)
         id = 'hireMenu',
         title = groupType == 'gang' and locale('menu.hire_gang') or locale('menu.hire_civilians'),
         menu = 'openBossMenu',
+        onExit = onMenuExit,
         options = hireMenu,
     })
 
@@ -217,6 +242,7 @@ local function showGradeMenu(groupType)
         id = 'gradeMenu',
         title = locale(("menu.manage_%s_grades"):format(groupType)),
         menu = 'openBossMenu',
+        onExit = onMenuExit,
         options = gradeOpts,
     })
 
@@ -267,12 +293,8 @@ function OpenBossMenu(groupType)
     lib.registerContext({
         id = 'openBossMenu',
         title = groupType == 'gang' and string.upper(QBX.PlayerData.gang.label) or string.upper(QBX.PlayerData.job.label),
+        onExit = onMenuExit,
         options = bossMenu,
-        onExit = not config.useTarget and function()
-            for i = 1, #zones do
-                zones[i].textShown = false
-            end
-        end or nil,
     })
 
     lib.showContext('openBossMenu')
@@ -331,7 +353,11 @@ local function createZone(zoneInfo)
             inside = function(self)
                 if not canOpenMenu(zoneInfo) then return hidePrompt(self) end
 
-                if not self.textShown then
+                self.menuOpened = (self.menuOpened or bossMenus[lib.getOpenContextMenu()]) and isMenuOpen()
+
+                if self.menuOpened then
+                    hidePrompt(self)
+                elseif not self.textShown then
                     self.textShown = true
                     lib.showTextUI(self.prompt)
                 end
@@ -339,7 +365,7 @@ local function createZone(zoneInfo)
                 if IsControlJustPressed(0, 51) then -- E
                     OpenBossMenu(zoneInfo.type)
                     hidePrompt(self)
-                    self.textShown = true -- Keeps the prompt hidden until the menu closes
+                    self.menuOpened = isMenuOpen()
                 end
             end
         })
