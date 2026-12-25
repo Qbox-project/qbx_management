@@ -37,7 +37,8 @@
         "unable_fire": "Nie można zwolnić tej osoby...",
         "person_doesnt_exist": "Ta osoba nie istnieje...",
         "gang_fired": "Członek gangu wyrzucony!",
-        "job_fired": "Pracownik zwolniony!"
+        "job_fired": "Pracownik zwolniony!",
+        "no_permission": "Nie masz do tego uprawnień..."
     },
     "success": {
         "promoted": "Pomyślnie awansowano!",

@@ -54,7 +54,8 @@
         "gang_fired": "Bendelid uitgesloten!",
         "job_fired": "Medewerker ontslagen!",
         "too_far": "Deze persoon is te ver weg...",
-        "hire_declined": "De persoon heeft je aanbod afgewezen."
+        "hire_declined": "De persoon heeft je aanbod afgewezen.",
+        "no_permission": "Je hebt hier geen toestemming voor..."
     },
     "success": {
         "promoted": "Succesvol gepromoveerd!",

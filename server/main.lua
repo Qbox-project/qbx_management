@@ -95,7 +95,10 @@ end
 lib.callback.register('qbx_management:server:getEmployees', function(source, groupName, groupType)
     local player = exports.qbx_core:GetPlayer(source)
     local group = getPlayerGroup(player, groupType)
-    if not group or not group.isboss or group.name ~= groupName then return end
+    if not group or not group.isboss or group.name ~= groupName then
+        exports.qbx_core:Notify(source, locale('error.no_permission'), 'error')
+        return
+    end
 
     local menuEntries = getMenuEntries(groupName, groupType)
     table.sort(menuEntries, function(a, b)
@@ -138,11 +141,17 @@ end
 lib.callback.register('qbx_management:server:updateGrade', function(source, citizenId, _, newGrade, groupType)
     local player = exports.qbx_core:GetPlayer(source)
     local group = getPlayerGroup(player, groupType)
-    if not group or not group.isboss or type(citizenId) ~= 'string' or math.type(newGrade) ~= 'integer' or newGrade < 0 then return end
+    if not group or not group.isboss or type(citizenId) ~= 'string' or math.type(newGrade) ~= 'integer' or newGrade < 0 then
+        exports.qbx_core:Notify(source, locale('error.no_permission'), 'error')
+        return
+    end
 
     local employee = exports.qbx_core:GetPlayerByCitizenId(citizenId)
     local employeeData = employee or exports.qbx_core:GetOfflinePlayer(citizenId)
-    if not employeeData then return end
+    if not employeeData then
+        exports.qbx_core:Notify(source, locale('error.person_doesnt_exist'), 'error')
+        return
+    end
     citizenId = employeeData.PlayerData.citizenid
 
     local groupName = group.name
@@ -150,7 +159,15 @@ lib.callback.register('qbx_management:server:updateGrade', function(source, citi
     local employeeGrade = getEmployeeGrade(employeeData, groupName, groupType)
     local groupDefinition = groupType == 'job' and JOBS[groupName] or GANGS[groupName]
 
-    if employeeGrade == nil or not groupDefinition?.grades[newGrade] then return end
+    if employeeGrade == nil then
+        exports.qbx_core:Notify(source, locale('error.person_doesnt_exist'), 'error')
+        return
+    end
+
+    if not groupDefinition?.grades[newGrade] then
+        exports.qbx_core:Notify(source, locale('error.grade_not_exist'), 'error')
+        return
+    end
 
     if player.PlayerData.citizenid == citizenId then
         exports.qbx_core:Notify(source, locale('error.cant_promote_self'), 'error')
@@ -194,7 +211,10 @@ end)
 lib.callback.register('qbx_management:server:hireEmployee', function(source, employee, groupType)
     local player = exports.qbx_core:GetPlayer(source)
     local group = getPlayerGroup(player, groupType)
-    if not group or not group.isboss or math.type(employee) ~= 'integer' then return end
+    if not group or not group.isboss or math.type(employee) ~= 'integer' then
+        exports.qbx_core:Notify(source, locale('error.no_permission'), 'error')
+        return
+    end
 
     local target = exports.qbx_core:GetPlayer(employee)
 
@@ -255,7 +275,10 @@ end)
 ---@return table
 lib.callback.register('qbx_management:server:getPlayers', function(source, closePlayers)
     local requester = exports.qbx_core:GetPlayer(source)
-    if not requester or not (requester.PlayerData.job.isboss or requester.PlayerData.gang.isboss) or type(closePlayers) ~= 'table' then return {} end
+    if not requester or not (requester.PlayerData.job.isboss or requester.PlayerData.gang.isboss) or type(closePlayers) ~= 'table' then
+        exports.qbx_core:Notify(source, locale('error.no_permission'), 'error')
+        return {}
+    end
 
     local players = {}
     local requesterCoords = GetEntityCoords(GetPlayerPed(source))
@@ -362,7 +385,10 @@ end
 lib.callback.register('qbx_management:server:fireEmployee', function(source, employee, groupType)
     local player = exports.qbx_core:GetPlayer(source)
     local group = getPlayerGroup(player, groupType)
-    if not group or not group.isboss or type(employee) ~= 'string' then return end
+    if not group or not group.isboss or type(employee) ~= 'string' then
+        exports.qbx_core:Notify(source, locale('error.no_permission'), 'error')
+        return
+    end
 
     local firedEmployee = exports.qbx_core:GetPlayerByCitizenId(employee) or exports.qbx_core:GetOfflinePlayer(employee)
     local playerFullName = player.PlayerData.charinfo.firstname..' '..player.PlayerData.charinfo.lastname
@@ -409,11 +435,15 @@ lib.callback.register('qbx_management:server:modifyGrade', function(source, grou
     local playerGroup = getPlayerGroup(player, groupType)
     if not playerGroup or not playerGroup.isboss or math.type(grade) ~= 'integer' or grade < 0 or playerGroup.grade.level <= grade or type(gradeData) ~= 'table' then
         lib.print.error("User attempted to update grade without permission. Possible exploit: ", player?.PlayerData.citizenid or source)
+        exports.qbx_core:Notify(source, locale('error.no_permission'), 'error')
         return
     end
     local groupName = playerGroup.name
     local group = groupType == 'job' and JOBS[groupName] or GANGS[groupName]
-    if not (group and group.grades[grade]) then return end
+    if not (group and group.grades[grade]) then
+        exports.qbx_core:Notify(source, locale('error.grade_not_exist'), 'error')
+        return
+    end
 
     local currentGrade = group.grades[grade]
     local nameLength = type(gradeData.name) == 'string' and utf8.len(gradeData.name) or 0

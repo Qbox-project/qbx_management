@@ -37,7 +37,8 @@
         "unable_fire": "Você não pode demitir essa pessoa...",
         "person_doesnt_exist": "Essa pessoa não parece existir...",
         "gang_fired": "Membro da gangue expulso!",
-        "job_fired": "Funcionário demitido!"
+        "job_fired": "Funcionário demitido!",
+        "no_permission": "Você não tem permissão para fazer isso..."
     },
     "success": {
         "promoted": "Promovido com sucesso!",
