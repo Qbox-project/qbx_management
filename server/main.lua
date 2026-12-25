@@ -68,6 +68,7 @@ local function getMenuEntries(groupName, groupType)
         local citizenid = groupEntries[i].citizenid
         local grade = groupEntries[i].grade
         local player = exports.qbx_core:GetPlayerByCitizenId(citizenid) or exports.qbx_core:GetOfflinePlayer(citizenid)
+        if not player then goto continue end
         local namePrefix = player.Offline and '❌ ' or '🟢 '
         local playerActivityData = groupType == 'job' and storage.getPlayerActivityData(citizenid, groupName) or nil
         local playerClockData = playersClockedIn[player.PlayerData.source]
@@ -80,6 +81,8 @@ local function getMenuEntries(groupName, groupType)
             hours = playerActivityData?.hours,
             last_checkin = playerLastCheckIn
         }
+
+        ::continue::
     end
 
     return menuEntries
