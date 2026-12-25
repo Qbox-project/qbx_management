@@ -127,10 +127,10 @@ end
 local function editGrade(groupType, groupData, grade)
     local gradeData = groupData.grades[grade]
     local rows = {
-        { type = 'input', label = locale('grade.label'), default = gradeData.name, required = true },
+        { type = 'input', label = locale('grade.label'), default = gradeData.name, required = true, max = 50 },
     }
     if groupType == 'job' then
-        rows[#rows+1] = { type = 'number', label = locale('grade.pay'), default = gradeData.payment }
+        rows[#rows+1] = { type = 'number', label = locale('grade.pay'), default = gradeData.payment, required = true, min = 0, max = math.max(100000, gradeData.payment or 0) }
         rows[#rows+1] = { type = 'checkbox', label = locale('grade.boss'), checked = gradeData.isboss }
         rows[#rows+1] = { type = 'checkbox', label = locale('grade.bank'), checked = gradeData.bankAuth }
     end
