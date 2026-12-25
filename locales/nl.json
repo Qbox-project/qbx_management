@@ -58,7 +58,7 @@
     },
     "success": {
         "promoted": "Succesvol gepromoveerd!",
-        "promoted_to": "Je bent gepromoveerd tot",
+        "promoted_to": "Je bent gepromoveerd tot ",
         "hired_to": "Je bent aangenomen bij ",
         "hired_into": "Je hebt %s aangenomen bij %s"
     },
@@ -72,6 +72,6 @@
         "retrieved_boss_menus": "Baasmenu's opgehaald",
         "registered_boss_menu": "Baasmenu geregistreerd voor groep %s",
         "player_checkin": "Speler %s heeft zich aangemeld voor taak %s",
-        "player_unload": "Speler%dis verwijderd"
+        "player_unload": "Speler %d is verwijderd"
     }
 }
