@@ -47,7 +47,7 @@
   },
   "logs": {
     "retrieved_employees": "%s grubunun %s tipi çalışanları getirildi",
-    "updated_grade": "Oyuncu ID %s'nin %s grubunda (%s tipi) rütbesi %d'den %d'ye güncellendi",
+    "updated_grade": "Oyuncu ID %s'nin rütbesi %d'den %d'ye güncellendi (grup: %s, tip: %s)",
     "hired_employee": "%s | %s, %s'i %s'e, rütbe %s ile işe aldı",
     "retrieved_players": "Olası işe alım için oyuncu listesi getirildi",
     "fired_employee": "Çalışan %s, %s grubundan (%s tipi) işten çıkarıldı",
