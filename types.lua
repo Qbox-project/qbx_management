@@ -8,6 +8,7 @@
 ---@field coords vector3 Coordinates of the zone
 ---@field size? vector3 uses vec3(1.5, 1.5, 1.5) if not set
 ---@field rotation? number uses 0.0 if not set
+---@field id? integer set by RegisterBossMenu
 
 ---@class ZoneInfo
 ---@field coords vector3 coordinates of the zone

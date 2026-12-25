@@ -321,9 +321,11 @@ local function hidePrompt(zone)
     if text == zone.prompt then lib.hideTextUI() end
 end
 
+---@param zoneInfo MenuInfo
 local function createZone(zoneInfo)
+    local zone
     if config.useTarget then
-        zones[#zones + 1] = exports.ox_target:addBoxZone({
+        zone = exports.ox_target:addBoxZone({
             coords = zoneInfo.coords,
             size = zoneInfo.size or vec3(1.5, 1.5, 1.5),
             rotation = zoneInfo.rotation or 0.0,
@@ -343,7 +345,7 @@ local function createZone(zoneInfo)
             }
         })
     else
-        zones[#zones + 1] = lib.zones.box({
+        zone = lib.zones.box({
             coords = zoneInfo.coords,
             size = zoneInfo.size or vec3(1.5, 1.5, 1.5),
             rotation = zoneInfo.rotation or 0.0,
@@ -370,16 +372,22 @@ local function createZone(zoneInfo)
             end
         })
     end
+    zones[#zones + 1] = { zone = zone, menuId = zoneInfo.id }
+end
+
+---@param zone CZone|integer
+local function removeZone(zone)
+    if config.useTarget then
+        exports.ox_target:removeZone(zone)
+    else
+        hidePrompt(zone)
+        zone:remove()
+    end
 end
 
 local function removeZones()
     for i = 1, #zones do
-        if config.useTarget then
-            exports.ox_target:removeZone(zones[i])
-        else
-            hidePrompt(zones[i])
-            zones[i]:remove()
-        end
+        removeZone(zones[i].zone)
     end
     zones = {}
 end
@@ -404,6 +412,18 @@ RegisterNetEvent('qbx_management:client:bossMenuRegistered', function(menuInfo)
     -- The pending reply may already contain this menu, creating it here could duplicate the zone
     if isLoadingZones then return initZones() end
     createZone(menuInfo)
+end)
+
+---@param menuIds integer[]
+RegisterNetEvent('qbx_management:client:bossMenusRemoved', function(menuIds)
+    if not isLoggedIn then return end
+    -- The pending reply may still contain these menus
+    if isLoadingZones then return initZones() end
+    for i = #zones, 1, -1 do
+        if lib.table.contains(menuIds, zones[i].menuId) then
+            removeZone(table.remove(zones, i).zone)
+        end
+    end
 end)
 
 if GetConvar('qbx:enablebridge', 'true') == 'true' then
