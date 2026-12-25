@@ -104,6 +104,13 @@ local function updateGroup(name, groupType, data)
     })
 end
 
+---Delete a removed group
+---@param name string
+---@param groupType GroupType
+local function deleteGroup(name, groupType)
+    MySQL.query('DELETE FROM `management_groups` WHERE `name` = ? AND `type` = ?', { name, groupType })
+end
+
 local function convertGrades(gangJson)
     local _grades = json.decode(gangJson)
     local grades = {}
@@ -156,6 +163,7 @@ return {
     getPlayerActivityData = getPlayerActivityData,
     createGroupsTable = createGroupsTable,
     updateGroup = updateGroup,
+    deleteGroup = deleteGroup,
     fetchJobs = fetchJobs,
     fetchGangs = fetchGangs,
 }
