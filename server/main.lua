@@ -292,6 +292,8 @@ local function fireEmployee(employeeCitizenId, boss, groupName, groupType)
     local employeeGrade = groupType == 'job' and employee.PlayerData.jobs?[groupName] or employee.PlayerData.gangs?[groupName]
     local bossGrade = groupType == 'job' and boss.PlayerData.jobs?[groupName] or boss.PlayerData.gangs?[groupName]
 
+    if not employeeGrade then return false end
+
     if employeeGrade >= bossGrade then
         exports.qbx_core:Notify(boss.PlayerData.source, locale('error.fire_boss'), 'error')
         return false
