@@ -17,11 +17,26 @@
         "boss_menu": "Menu de Chefia",
         "gang_management": "[E] - Abrir Gestão de Gangues",
         "boss_management": "[E] - Abrir Gestão de Chefia",
-        "hours_in_days": "Hours worked in 30 days",
-        "last_checkin": "Last check in",
-        "employee_status": "Employee status",
-        "on_duty": "On Duty",
-        "off_duty": "Off Duty"
+        "hours_in_days": "Horas trabalhadas em 30 dias",
+        "last_checkin": "Última entrada em serviço",
+        "employee_status": "Estado do funcionário",
+        "on_duty": "Em Serviço",
+        "off_duty": "Fora de Serviço",
+        "manage_job_grades": "Gerir Graus",
+        "manage_gang_grades": "Gerir Graus da Gangue",
+        "manage_job_grades_desc": "Ajustar os graus e salários do emprego",
+        "manage_gang_grades_desc": "Ajustar os graus da gangue",
+        "manage_job_grade": "Modificar Grau do Emprego",
+        "manage_gang_grade": "Modificar Grau da Gangue",
+        "confirm_hire_header": "Confirmar Contratação",
+        "confirm_hire_content": "%s quer que te juntes a %s"
+    },
+    "grade": {
+        "label": "Título",
+        "pay": "Salário",
+        "boss": "Chefe",
+        "bank": "Acesso ao banco",
+        "success": "Atualizado com sucesso"
     },
     "error": {
         "cant_promote": "Não podes mudar o grau de uma pessoa cujo grau seja maior ou igual ao teu...",
@@ -38,6 +53,8 @@
         "person_doesnt_exist": "Esta pessoa parece não existir...",
         "gang_fired": "Membro da gangue expulso!",
         "job_fired": "Funcionário despedido!",
+        "too_far": "Esta pessoa está demasiado longe...",
+        "hire_declined": "A pessoa recusou a tua proposta.",
         "no_permission": "Não tens permissão para fazer isto..."
     },
     "success": {
@@ -45,5 +62,17 @@
         "promoted_to": "Foste promovido a ",
         "hired_to": "Foste contratado para ",
         "hired_into": "Contrataste %s para %s"
+    },
+    "logs": {
+        "retrieved_employees": "Funcionários obtidos do grupo %s do tipo %s",
+        "updated_grade": "Grau do citizenId %s alterado de %d para %d no grupo %s do tipo %s",
+        "hired_employee": "%s | %s contratou %s para %s com o grau %s",
+        "retrieved_players": "Lista de jogadores para possível contratação obtida",
+        "fired_employee": "Funcionário %s despedido do grupo %s do tipo %s",
+        "fired_employee_success": "%s | %s despediu %s de %s",
+        "retrieved_boss_menus": "Menus de chefia obtidos",
+        "registered_boss_menu": "Menu de chefia registado para o grupo %s",
+        "player_checkin": "O jogador %s entrou em serviço no emprego %s",
+        "player_unload": "Jogador %d descarregado"
     }
 }

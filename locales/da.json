@@ -14,14 +14,29 @@
         "check_gang": "Tjek din Bande Liste",
         "check_employee": "Tjek medarbejderliste",
         "gang_menu": "Bande Menu",
-        "boss_menu": "Boss Menu",
+        "boss_menu": "Boss-menu",
         "gang_management": "[E] - Åbn Bande menu",
         "boss_management": "[E] - Åbn Boss menu",
-        "hours_in_days": "Hours worked in 30 days",
-        "last_checkin": "Last check in",
-        "employee_status": "Employee status",
-        "on_duty": "On Duty",
-        "off_duty": "Off Duty"
+        "hours_in_days": "Arbejdstimer på 30 dage",
+        "last_checkin": "Seneste check-in",
+        "employee_status": "Medarbejderstatus",
+        "on_duty": "På vagt",
+        "off_duty": "Ikke på vagt",
+        "manage_job_grades": "Administrer Stillinger",
+        "manage_gang_grades": "Administrer Bandegrader",
+        "manage_job_grades_desc": "Tilpas stillinger & løn",
+        "manage_gang_grades_desc": "Tilpas bandegrader",
+        "manage_job_grade": "Rediger stilling",
+        "manage_gang_grade": "Rediger bandegrad",
+        "confirm_hire_header": "Bekræft Ansættelse",
+        "confirm_hire_content": "%s vil gerne have dig med i %s"
+    },
+    "grade": {
+        "label": "Titel",
+        "pay": "Løn",
+        "boss": "Boss",
+        "bank": "Bankadgang",
+        "success": "Opdateringen lykkedes"
     },
     "error": {
         "cant_promote": "Du kan ikke ændre graden for en person, hvis egen grad er større eller lig med din...",
@@ -38,6 +53,8 @@
         "person_doesnt_exist": "Denne person ser ikke ud til at eksistere...",
         "gang_fired": "Bandemedlem udvist!",
         "job_fired": "Ansat fyret!",
+        "too_far": "Denne person er for langt væk...",
+        "hire_declined": "Personen afslog dit tilbud.",
         "no_permission": "Du har ikke tilladelse til at gøre dette..."
     },
     "success": {
@@ -45,5 +62,17 @@
         "promoted_to": "Du er blevet forfremmet til ",
         "hired_to": "Du er blevet ansat i ",
         "hired_into": "Du ansatte %s i %s"
+    },
+    "logs": {
+        "retrieved_employees": "Hentede ansatte for gruppen %s af typen %s",
+        "updated_grade": "Opdaterede grad for borger-ID %s fra %d til %d i gruppen %s af typen %s",
+        "hired_employee": "%s | %s ansatte %s i %s med grad %s",
+        "retrieved_players": "Hentede liste over spillere til mulig ansættelse",
+        "fired_employee": "Fyrede ansat %s fra gruppen %s af typen %s",
+        "fired_employee_success": "%s | %s fyrede %s fra %s",
+        "retrieved_boss_menus": "Hentede boss-menuer",
+        "registered_boss_menu": "Registrerede boss-menu for gruppen %s",
+        "player_checkin": "Spiller %s checkede ind på job %s",
+        "player_unload": "Spiller %d loggede ud"
     }
 }

@@ -21,7 +21,22 @@
         "last_checkin": "Dernière vérification",
         "employee_status": "Statut de l'employé",
         "on_duty": "En service",
-        "off_duty": "Hors service"
+        "off_duty": "Hors service",
+        "manage_job_grades": "Gérer les grades",
+        "manage_gang_grades": "Gérer les grades du gang",
+        "manage_job_grades_desc": "Ajuster les grades et les salaires",
+        "manage_gang_grades_desc": "Ajuster les grades du gang",
+        "manage_job_grade": "Modifier le grade",
+        "manage_gang_grade": "Modifier le grade du gang",
+        "confirm_hire_header": "Confirmer l'embauche",
+        "confirm_hire_content": "%s souhaite vous recruter dans %s"
+    },
+    "grade": {
+        "label": "Intitulé",
+        "pay": "Salaire",
+        "boss": "Patron",
+        "bank": "Accès à la banque",
+        "success": "Mise à jour réussie"
     },
     "error": {
         "cant_promote": "Vous ne pouvez pas changer le grade d'une personne dont le grade est supérieur ou égal au vôtre...",
@@ -38,6 +53,8 @@
         "person_doesnt_exist": "Cette personne ne semble pas exister...",
         "gang_fired": "Membre du gang expulsé!",
         "job_fired": "Employé licencié!",
+        "too_far": "Cette personne est trop loin...",
+        "hire_declined": "La personne a refusé votre offre.",
         "no_permission": "Vous n'avez pas la permission de faire cela..."
     },
     "success": {
@@ -45,5 +62,17 @@
         "promoted_to": "Vous avez été promu à ",
         "hired_to": "Vous avez été embauché dans ",
         "hired_into": "Vous avez embauché %s dans %s"
+    },
+    "logs": {
+        "retrieved_employees": "Employés récupérés pour le groupe %s de type %s",
+        "updated_grade": "Grade du citizenId %s modifié de %d à %d dans le groupe %s de type %s",
+        "hired_employee": "%s | %s a embauché %s dans %s au grade %s",
+        "retrieved_players": "Liste des joueurs pouvant être embauchés récupérée",
+        "fired_employee": "Employé %s licencié du groupe %s de type %s",
+        "fired_employee_success": "%s | %s a licencié %s de %s",
+        "retrieved_boss_menus": "Menus du patron récupérés",
+        "registered_boss_menu": "Menu du patron enregistré pour le groupe %s",
+        "player_checkin": "Le joueur %s a pris son service pour le métier %s",
+        "player_unload": "Joueur %d déchargé"
     }
 }

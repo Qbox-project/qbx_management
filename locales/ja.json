@@ -21,7 +21,22 @@
         "last_checkin": "最終チェックイン",
         "employee_status": "従業員ステータス",
         "on_duty": "勤務中",
-        "off_duty": "勤務外"
+        "off_duty": "勤務外",
+        "manage_job_grades": "役職を管理",
+        "manage_gang_grades": "ギャングのランクを管理",
+        "manage_job_grades_desc": "役職と給与を調整",
+        "manage_gang_grades_desc": "ギャングのランクを調整",
+        "manage_job_grade": "役職を編集",
+        "manage_gang_grade": "ギャングのランクを編集",
+        "confirm_hire_header": "加入の確認",
+        "confirm_hire_content": "%s があなたを %s に誘っています"
+    },
+    "grade": {
+        "label": "肩書き",
+        "pay": "給与",
+        "boss": "ボス",
+        "bank": "銀行口座へのアクセス",
+        "success": "更新しました"
     },
     "error": {
         "cant_promote": "自分と同じかそれ以上のランクの人のランクは変更できません...",
@@ -38,6 +53,8 @@
         "person_doesnt_exist": "この人物は存在しないようです...",
         "gang_fired": "ギャングメンバーを追放しました！",
         "job_fired": "従業員を解雇しました！",
+        "too_far": "この人物は遠すぎます...",
+        "hire_declined": "相手は誘いを断りました。",
         "no_permission": "この操作を行う権限がありません..."
     },
     "success": {
@@ -45,5 +62,17 @@
         "promoted_to": "あなたは昇格しました：",
         "hired_to": "あなたは雇用されました：",
         "hired_into": "%s を %s から雇用しました"
+    },
+    "logs": {
+        "retrieved_employees": "グループ %s（タイプ: %s）の従業員を取得しました",
+        "updated_grade": "市民ID %s のランクを %d から %d に変更しました（グループ: %s、タイプ: %s）",
+        "hired_employee": "%s | %s が %s を %s にランク %s で雇用しました",
+        "retrieved_players": "雇用候補のプレイヤー一覧を取得しました",
+        "fired_employee": "従業員 %s をグループ %s（タイプ: %s）から解雇しました",
+        "fired_employee_success": "%s | %s が %s を %s から解雇しました",
+        "retrieved_boss_menus": "ボスメニューを取得しました",
+        "registered_boss_menu": "グループ %s のボスメニューを登録しました",
+        "player_checkin": "プレイヤー %s が職業 %s でチェックインしました",
+        "player_unload": "プレイヤー %d がアンロードされました"
     }
 }

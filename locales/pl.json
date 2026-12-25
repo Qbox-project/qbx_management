@@ -21,7 +21,22 @@
         "last_checkin": "Ostatnie zameldowanie",
         "employee_status": "Status pracownika",
         "on_duty": "Na służbie",
-        "off_duty": "Poza służbą"
+        "off_duty": "Poza służbą",
+        "manage_job_grades": "Zarządzaj stanowiskami",
+        "manage_gang_grades": "Zarządzaj stopniami w gangu",
+        "manage_job_grades_desc": "Dostosuj stanowiska i wynagrodzenia",
+        "manage_gang_grades_desc": "Dostosuj stopnie w gangu",
+        "manage_job_grade": "Edytuj stanowisko",
+        "manage_gang_grade": "Edytuj stopień w gangu",
+        "confirm_hire_header": "Potwierdź zatrudnienie",
+        "confirm_hire_content": "%s proponuje Ci dołączenie do %s"
+    },
+    "grade": {
+        "label": "Nazwa stopnia",
+        "pay": "Wynagrodzenie",
+        "boss": "Szef",
+        "bank": "Dostęp do konta bankowego",
+        "success": "Pomyślnie zaktualizowano"
     },
     "error": {
         "cant_promote": "Nie można zmienić stopnia osoby, której stopień jest wyższy lub równy...",
@@ -38,6 +53,8 @@
         "person_doesnt_exist": "Ta osoba nie istnieje...",
         "gang_fired": "Członek gangu wyrzucony!",
         "job_fired": "Pracownik zwolniony!",
+        "too_far": "Ta osoba jest zbyt daleko...",
+        "hire_declined": "Ta osoba odrzuciła Twoją ofertę.",
         "no_permission": "Nie masz do tego uprawnień..."
     },
     "success": {
@@ -45,5 +62,17 @@
         "promoted_to": "Otrzymano awans na ",
         "hired_to": "Otrzymano zatrudnienie do ",
         "hired_into": "Zatrudniono %s do %s"
+    },
+    "logs": {
+        "retrieved_employees": "Pobrano pracowników grupy %s typu %s",
+        "updated_grade": "Zmieniono stopień gracza o citizenId %s z %d na %d w grupie %s typu %s",
+        "hired_employee": "%s | %s zatrudnił(a) %s w %s na stopniu %s",
+        "retrieved_players": "Pobrano listę graczy do potencjalnego zatrudnienia",
+        "fired_employee": "Zwolniono pracownika %s z grupy %s typu %s",
+        "fired_employee_success": "%s | %s zwolnił(a) %s z %s",
+        "retrieved_boss_menus": "Pobrano menu szefów",
+        "registered_boss_menu": "Zarejestrowano menu szefa dla grupy %s",
+        "player_checkin": "Gracz %s zameldował się w pracy %s",
+        "player_unload": "Gracz %d został wylogowany"
     }
 }
