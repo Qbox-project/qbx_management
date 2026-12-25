@@ -112,6 +112,23 @@ lib.callback.register('qbx_management:server:getEmployees', function(source, gro
     return menuEntries
 end)
 
+---@param employee Player
+---@param groupName string
+---@param groupType GroupType
+---@return integer? grade
+---@return boolean? isGradeRemoved true if the group no longer has this grade, so qbx_core does not list the group for the player
+local function getEmployeeGrade(employee, groupName, groupType)
+    local groups = employee.PlayerData[groupType == 'job' and 'jobs' or 'gangs']
+    if groups?[groupName] then return groups[groupName] end
+
+    local members = exports.qbx_core:GetGroupMembers(groupName, groupType)
+    for i = 1, #members do
+        if members[i].citizenid == employee.PlayerData.citizenid then
+            return members[i].grade, true
+        end
+    end
+end
+
 -- Callback for updating the grade information of online players
 ---@param source number
 ---@param citizenId string CitizenId of player who is being promoted/demoted
@@ -130,8 +147,7 @@ lib.callback.register('qbx_management:server:updateGrade', function(source, citi
 
     local groupName = group.name
     local gradeLevel = group.grade.level
-    local employeeGroups = employeeData.PlayerData[groupType == 'job' and 'jobs' or 'gangs']
-    local employeeGrade = employeeGroups and employeeGroups[groupName]
+    local employeeGrade = getEmployeeGrade(employeeData, groupName, groupType)
     local groupDefinition = groupType == 'job' and JOBS[groupName] or GANGS[groupName]
 
     if employeeGrade == nil or not groupDefinition?.grades[newGrade] then return end
@@ -146,12 +162,16 @@ lib.callback.register('qbx_management:server:updateGrade', function(source, citi
         return
     end
 
+    local success, errorResult
     if groupType == 'job' then
-        local success, errorResult = exports.qbx_core:AddPlayerToJob(citizenId, groupName, newGrade)
-        assert(success, errorResult?.message)
+        success, errorResult = exports.qbx_core:AddPlayerToJob(citizenId, groupName, newGrade)
     else
-        local success, errorResult = exports.qbx_core:AddPlayerToGang(citizenId, groupName, newGrade)
-        assert(success, errorResult?.message)
+        success, errorResult = exports.qbx_core:AddPlayerToGang(citizenId, groupName, newGrade)
+    end
+
+    if not success then
+        exports.qbx_core:Notify(source, locale('error.couldnt_hire'), 'error')
+        return lib.print.error(errorResult?.message)
     end
 
     if employee then
@@ -269,6 +289,23 @@ lib.callback.register('qbx_management:server:getPlayers', function(source, close
 end)
 
 
+---RemovePlayerFromJob and RemovePlayerFromGang of older qbx_core versions keep a membership whose grade no longer exists
+---@param employee Player
+---@param groupName string
+---@param groupType GroupType
+local function removeStoredMember(employee, groupName, groupType)
+    local citizenId = employee.PlayerData.citizenid
+    if not storage.removeMember(citizenId, groupName, groupType) or employee.PlayerData[groupType].name ~= groupName then return end
+
+    local success, errorResult
+    if groupType == 'job' then
+        success, errorResult = exports.qbx_core:SetPlayerPrimaryJob(citizenId, 'unemployed')
+    else
+        success, errorResult = exports.qbx_core:SetPlayerPrimaryGang(citizenId, 'none')
+    end
+    assert(success, errorResult?.message)
+end
+
 ---@param employeeCitizenId string
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@param boss Player | table
@@ -289,7 +326,7 @@ local function fireEmployee(employeeCitizenId, boss, groupName, groupType)
         return false
     end
 
-    local employeeGrade = groupType == 'job' and employee.PlayerData.jobs?[groupName] or employee.PlayerData.gangs?[groupName]
+    local employeeGrade, isGradeRemoved = getEmployeeGrade(employee, groupName, groupType)
     local bossGrade = groupType == 'job' and boss.PlayerData.jobs?[groupName] or boss.PlayerData.gangs?[groupName]
 
     if not employeeGrade then return false end
@@ -306,6 +343,8 @@ local function fireEmployee(employeeCitizenId, boss, groupName, groupType)
         local success, errorResult = exports.qbx_core:RemovePlayerFromGang(employee.PlayerData.citizenid, groupName)
         assert(success, errorResult?.message)
     end
+
+    if isGradeRemoved then removeStoredMember(employee, groupName, groupType) end
 
     if not employee.Offline then
         local message = groupType == 'gang' and locale('error.you_gang_fired', GANGS[groupName].label) or locale('error.you_job_fired', JOBS[groupName].label)

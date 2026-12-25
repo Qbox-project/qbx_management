@@ -111,6 +111,14 @@ local function deleteGroup(name, groupType)
     MySQL.query('DELETE FROM `management_groups` WHERE `name` = ? AND `type` = ?', { name, groupType })
 end
 
+---@param citizenid string
+---@param groupName string
+---@param groupType GroupType
+---@return boolean success false if there was no such membership
+local function removeMember(citizenid, groupName, groupType)
+    return MySQL.update.await('DELETE FROM `player_groups` WHERE `citizenid` = ? AND `type` = ? AND `group` = ?', { citizenid, groupType, groupName }) > 0
+end
+
 local function convertGrades(gangJson)
     local _grades = json.decode(gangJson)
     local grades = {}
@@ -164,6 +172,7 @@ return {
     createGroupsTable = createGroupsTable,
     updateGroup = updateGroup,
     deleteGroup = deleteGroup,
+    removeMember = removeMember,
     fetchJobs = fetchJobs,
     fetchGangs = fetchGangs,
 }
