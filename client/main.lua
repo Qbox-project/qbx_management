@@ -84,11 +84,14 @@ local function manageEmployee(player, groupName, groupType)
     local employeeMenu = {}
     local grades = getGroup(groupName, groupType).grades
     local levels = getSortedLevels(grades)
+    local ownLevel = QBX.PlayerData[groupType].grade.level
+    local canManage = player.grade < ownLevel
     for i = 1, #levels do
         local level = levels[i]
         employeeMenu[#employeeMenu + 1] = {
             title = grades[level].name,
             description = locale('menu.grade')..level,
+            disabled = not canManage or level >= ownLevel,
             onSelect = function()
                 lib.callback.await('qbx_management:server:updateGrade', false, player.cid, player.grade, level, groupType)
                 OpenBossMenu(groupType)
@@ -99,6 +102,7 @@ local function manageEmployee(player, groupName, groupType)
     employeeMenu[#employeeMenu + 1] = {
         title = groupType == 'gang' and locale('menu.expel_gang') or locale('menu.fire_employee'),
         icon = 'user-large-slash',
+        disabled = not canManage,
         onSelect = function()
             lib.callback.await('qbx_management:server:fireEmployee', false, player.cid, groupType)
             OpenBossMenu(groupType)
@@ -231,7 +235,7 @@ local function showGradeMenu(groupType)
             title = groupData.grades[level].name,
             description = locale(("menu.manage_%s_grade"):format(groupType)),
             icon = 'pen-to-square',
-            disabled = QBX.PlayerData[groupType].grade.level < level,
+            disabled = QBX.PlayerData[groupType].grade.level <= level,
             onSelect = function()
                 editGrade(groupType, groupData, level)
             end,
