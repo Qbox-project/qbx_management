@@ -124,8 +124,8 @@ local function fetchJobs()
         jobData[results[i].name] = {
             label = results[i].label,
             type = getRealJobType(coreType) or results[i].jobType or coreType,
-            defaultDuty = results[i].defaultDuty == 1,
-            offDutyPay = results[i].offDutyPay == 1,
+            defaultDuty = results[i].defaultDuty,
+            offDutyPay = results[i].offDutyPay,
             grades = results[i].grades and convertGrades(results[i].grades) or {},
         }
     end
