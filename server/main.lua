@@ -250,14 +250,20 @@ lib.callback.register('qbx_management:server:hireEmployee', function(source, emp
         return
     end
 
+    -- Someone with several groups can already be a member of this one
+    local memberships = groupType == 'job' and target.PlayerData.jobs or target.PlayerData.gangs
+    local groupDefinition = groupType == 'job' and JOBS[groupName] or GANGS[groupName]
+    local grade = memberships[groupName]
+    if not (grade and groupDefinition and groupDefinition.grades[grade]) then grade = 0 end
+
     local success, errorResult
     if groupType == 'job' then
-        success, errorResult = exports.qbx_core:AddPlayerToJob(target.PlayerData.citizenid, groupName, 0)
+        success, errorResult = exports.qbx_core:AddPlayerToJob(target.PlayerData.citizenid, groupName, grade)
         if success then
             success, errorResult = exports.qbx_core:SetPlayerPrimaryJob(target.PlayerData.citizenid, groupName)
         end
     else
-        success, errorResult = exports.qbx_core:AddPlayerToGang(target.PlayerData.citizenid, groupName, 0)
+        success, errorResult = exports.qbx_core:AddPlayerToGang(target.PlayerData.citizenid, groupName, grade)
         if success then
             success, errorResult = exports.qbx_core:SetPlayerPrimaryGang(target.PlayerData.citizenid, groupName)
         end
@@ -274,7 +280,7 @@ lib.callback.register('qbx_management:server:hireEmployee', function(source, emp
     logger.log({
         source = source,
         event = 'qbx_management:server:hireEmployee',
-        message = locale('logs.hired_employee', logArea, playerFullName, targetFullName, organizationLabel, 0),
+        message = locale('logs.hired_employee', logArea, playerFullName, targetFullName, organizationLabel, grade),
         webhook = config.discordWebhook
     })
 end)
