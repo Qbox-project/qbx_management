@@ -354,7 +354,7 @@ local function fireEmployee(employeeCitizenId, boss, groupName, groupType)
     logger.log({
         source = boss.PlayerData.source,
         event = 'qbx_management:server:fireEmployee',
-        message = locale('logs.fired_employee', employeeCitizenId, groupName, groupType),
+        message = locale('logs.fired_employee', employee.PlayerData.citizenid, groupName, groupType),
         webhook = config.discordWebhook
     })
 
