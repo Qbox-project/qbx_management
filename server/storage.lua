@@ -44,6 +44,18 @@ local function getPlayerActivityData(citizenid, job)
     return { hours = result?.hours or 0, last_checkin = result?.last_checkin and os.date(config.formatDateTime, result?.last_checkin) or 'N/A' }
 end
 
+local hasJobTypeColumn = false
+
+---@return boolean success false if the column is missing and cannot be added
+local function addJobTypeColumn()
+    if MySQL.single.await("SHOW COLUMNS FROM `management_groups` LIKE 'jobType'") then return true end
+
+    if pcall(MySQL.query.await, 'ALTER TABLE `management_groups` ADD COLUMN `jobType` varchar(50) DEFAULT NULL') then return true end
+
+    lib.print.warn('Could not add the column jobType to management_groups. Jobs that exist only in this table will not keep their type.')
+    return false
+end
+
 local function createGroupsTable()
     MySQL.query.await([[
         CREATE TABLE IF NOT EXISTS `management_groups` (
@@ -53,9 +65,18 @@ local function createGroupsTable()
             `defaultDuty` tinyint(1) DEFAULT 1,
             `offDutyPay` tinyint(1) DEFAULT 0,
             `grades` LONGTEXT DEFAULT NULL,
+            `jobType` varchar(50) DEFAULT NULL,
             PRIMARY KEY (`name`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     ]])
+    hasJobTypeColumn = addJobTypeColumn()
+end
+
+---Earlier versions gave every managed job the type 'job'
+---@param jobType? string
+---@return string?
+local function getRealJobType(jobType)
+    return jobType ~= 'job' and jobType or nil
 end
 
 ---Update / insert group data
@@ -63,18 +84,23 @@ end
 ---@param groupType GroupType
 ---@param data Job|Gang
 local function updateGroup(name, groupType, data)
-    MySQL.query([[
-        INSERT INTO `management_groups` (name, type, label, defaultDuty, offDutyPay, grades)
-            VALUES (@name, @type, @label, @defaultDuty, @offDutyPay, @grades)
+    MySQL.query(([[
+        INSERT INTO `management_groups` (name, type, label, defaultDuty, offDutyPay, grades%s)
+            VALUES (@name, @type, @label, @defaultDuty, @offDutyPay, @grades%s)
         ON DUPLICATE KEY UPDATE
-            `type` = @type, `label` = @label, `defaultDuty` = @defaultDuty, `offDutyPay` = @offDutyPay, `grades` = @grades
-    ]], {
+            `type` = @type, `label` = @label, `defaultDuty` = @defaultDuty, `offDutyPay` = @offDutyPay, `grades` = @grades%s
+    ]]):format(
+        hasJobTypeColumn and ', jobType' or '',
+        hasJobTypeColumn and ', @jobType' or '',
+        hasJobTypeColumn and ', `jobType` = @jobType' or ''
+    ), {
         name = name,
         type = groupType,
         label = data.label,
         defaultDuty = data.defaultDuty,
         offDutyPay = data.offDutyPay,
         grades = data.grades and json.encode(data.grades),
+        jobType = getRealJobType(data.type),
     })
 end
 
@@ -94,9 +120,10 @@ local function fetchJobs()
     local jobData = {}
 
     for i = 1, #results do
+        local coreType = exports.qbx_core:GetJob(results[i].name)?.type
         jobData[results[i].name] = {
             label = results[i].label,
-            type = results[i].type,
+            type = getRealJobType(coreType) or results[i].jobType or coreType,
             defaultDuty = results[i].defaultDuty == 1,
             offDutyPay = results[i].offDutyPay == 1,
             grades = results[i].grades and convertGrades(results[i].grades) or {},
