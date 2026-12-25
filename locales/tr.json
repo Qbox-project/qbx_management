@@ -21,7 +21,22 @@
     "last_checkin": "Son Giriş",
     "employee_status": "Çalışan Durumu",
     "on_duty": "Görevde",
-    "off_duty": "Görevde Değil"
+    "off_duty": "Görevde Değil",
+    "manage_job_grades": "Pozisyonları Yönet",
+    "manage_gang_grades": "Çete Rütbelerini Yönet",
+    "manage_job_grades_desc": "İş pozisyonlarını ve maaşları düzenle",
+    "manage_gang_grades_desc": "Çete rütbelerini düzenle",
+    "manage_job_grade": "İş pozisyonunu düzenle",
+    "manage_gang_grade": "Çete rütbesini düzenle",
+    "confirm_hire_header": "Katılım Onayı",
+    "confirm_hire_content": "%s seni yanına almak istiyor: %s"
+  },
+  "grade": {
+    "label": "Unvan",
+    "pay": "Maaş",
+    "boss": "Patron",
+    "bank": "Banka erişimi",
+    "success": "Güncelleme başarılı"
   },
   "error": {
     "cant_promote": "Kendi rütbesi seninkine eşit veya daha yüksek olan birinin rütbesini değiştiremezsin...",
@@ -38,6 +53,8 @@
     "person_doesnt_exist": "Bu kişi mevcut gibi görünmüyor...",
     "gang_fired": "Çete üyesi kovuldu!",
     "job_fired": "Çalışan işten çıkarıldı!",
+    "too_far": "Bu kişi çok uzakta...",
+    "hire_declined": "Bu kişi teklifini reddetti.",
     "no_permission": "Bunu yapmak için yetkin yok..."
   },
   "success": {

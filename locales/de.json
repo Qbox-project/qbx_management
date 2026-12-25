@@ -21,7 +21,22 @@
         "last_checkin": "Letzter Check-in",
         "employee_status": "Mitarbeiterstatus",
         "on_duty": "Im Dienst",
-        "off_duty": "Außer Dienst"
+        "off_duty": "Außer Dienst",
+        "manage_job_grades": "Positionen verwalten",
+        "manage_gang_grades": "Gang-Ränge verwalten",
+        "manage_job_grades_desc": "Positionen & Gehalt anpassen",
+        "manage_gang_grades_desc": "Gang-Ränge anpassen",
+        "manage_job_grade": "Position bearbeiten",
+        "manage_gang_grade": "Gang-Rang bearbeiten",
+        "confirm_hire_header": "Beitritt bestätigen",
+        "confirm_hire_content": "%s möchte dich bei %s aufnehmen"
+    },
+    "grade": {
+        "label": "Bezeichnung",
+        "pay": "Gehalt",
+        "boss": "Boss",
+        "bank": "Bankzugriff",
+        "success": "Erfolgreich aktualisiert"
     },
     "error": {
         "cant_promote": "Du kannst den Rang einer Person nicht ändern, deren Rang gleich oder höher ist als deiner...",
@@ -38,6 +53,8 @@
         "person_doesnt_exist": "Diese Person scheint nicht zu existieren...",
         "gang_fired": "Gangmitglied ausgeschlossen!",
         "job_fired": "Mitarbeiter entlassen!",
+        "too_far": "Diese Person ist zu weit entfernt...",
+        "hire_declined": "Die Person hat dein Angebot abgelehnt.",
         "no_permission": "Du hast keine Berechtigung dafür..."
     },
     "success": {
@@ -45,5 +62,17 @@
         "promoted_to": "Du wurdest befördert zum ",
         "hired_to": "Du wurdest eingestellt bei ",
         "hired_into": "Du hast %s in %s eingestellt"
+    },
+    "logs": {
+        "retrieved_employees": "Mitarbeiter der Gruppe %s vom Typ %s abgerufen",
+        "updated_grade": "Rang von Bürger-ID %s von %d auf %d geändert, Gruppe %s vom Typ %s",
+        "hired_employee": "%s | %s hat %s bei %s mit Rang %s eingestellt",
+        "retrieved_players": "Liste der Spieler für mögliche Einstellungen abgerufen",
+        "fired_employee": "Mitarbeiter %s aus Gruppe %s vom Typ %s entlassen",
+        "fired_employee_success": "%s | %s hat %s aus %s entlassen",
+        "retrieved_boss_menus": "Boss-Menüs abgerufen",
+        "registered_boss_menu": "Boss-Menü für Gruppe %s registriert",
+        "player_checkin": "Check-in von Spieler %s für Job %s",
+        "player_unload": "Spieler %d hat sich ausgeloggt"
     }
 }
